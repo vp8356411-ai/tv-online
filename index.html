@@ -3,18 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ТВ онлайн — приложение</title>
+<title>ТВ онлайн — прямой эфир без рекламы</title>
 <meta name="description" content="Телеканалы онлайн в прямом эфире 24/7: новости, кино, мультфильмы, спорт, веб-камеры. Без регистрации и без рекламы.">
 <meta property="og:title" content="ТВ онлайн — прямой эфир без рекламы">
 <meta property="og:description" content="Телеканалы онлайн 24/7. Без регистрации и без рекламы.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ТВ онлайн">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <style>
 :root{--bg:#000;--panel:#12141a;--line:#23262f;--text:#eceef3;--mute:#8b91a1;--acc:#7cc4ff;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -61,21 +55,52 @@ details p{color:var(--mute);margin-top:6px}
 footer{padding:24px 14px;text-align:center;color:var(--mute);font-size:.85rem}
 @media(min-width:900px){.tv-big .card{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:72px}
+button,.card{-webkit-tap-highlight-color:transparent}
+#q:focus,button:focus-visible,.card:focus-visible,video:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#lite[aria-pressed=true]{background:var(--acc);color:#001423;border-color:var(--acc)}
+#more{width:100%;margin-top:12px;padding:12px}
+@media(max-width:480px){header{gap:6px;padding:8px}header button{padding:8px 10px}.logo{font-size:1rem}}
+/* подсветка выбранного пультом: заливка, свечение, лёгкое увеличение */
+.card,.tabs button,button{transition:background .15s,transform .15s,box-shadow .15s,border-color .15s,color .15s}
+.card:focus-visible{background:linear-gradient(135deg,#1d4f7a,#2d7bb8);border-color:#bfe3ff;transform:scale(1.07);box-shadow:0 0 0 3px #7cc4ff,0 8px 24px rgba(124,196,255,.45);position:relative;z-index:2;outline:none}
+.card:focus-visible .cat,.card:focus-visible .live{color:#e6f4ff}
+.card:focus-visible .live::before{background:#fff}
+.card:focus-visible .logo-sq{background:rgba(0,0,0,.35)}
+.tabs button:focus-visible,#imp:focus-visible,#lite:focus-visible,#install:focus-visible,#fs:focus-visible,#more:focus-visible,#airplay:focus-visible{background:var(--acc);color:#001423;border-color:#fff;box-shadow:0 0 0 3px rgba(124,196,255,.5);outline:none}
+.go:focus-visible{box-shadow:0 0 0 4px #fff;outline:none}
+.vwrap:focus-within{border-color:var(--acc)}
+.osd{position:absolute;left:14px;top:14px;z-index:3;background:rgba(0,0,0,.7);border:1px solid var(--acc);border-radius:10px;padding:8px 16px;font-weight:700;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.osd.on{opacity:1}
+/* режим ТВ: крупно, фокус виден с дивана, поля под overscan */
+.tv-big{font-size:20px;padding:2vh 3vw}
+.tv-big main{max-width:none;padding:18px 0}
+.tv-big .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.tv-big .card{padding:18px}
+.tv-big .logo-sq{height:84px}
+.tv-big .tabs button{padding:10px 20px}
+.tv-big #airplay,.tv-big #install,.tv-big #imp,.tv-big .seo{display:none}
+/* лёгкий режим: без размытия, анимаций и лишней графики */
+html.lite{scroll-behavior:auto}
+.lite header{backdrop-filter:none;background:#000}
+.lite *{transition:none!important;animation:none!important}
+.lite .card:focus-visible{transform:none;box-shadow:0 0 0 3px #7cc4ff}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">ТВ<b>онлайн</b></div>
   <input id="q" type="search" placeholder="Найти канал" aria-label="Поиск по каналам" autocomplete="off">
+  <button id="lite" aria-pressed="false" title="Режим для слабых устройств">Лайт</button>
   <button id="install" hidden>Установить</button>
-  <button id="howto" type="button" title="Как добавить на главный экран">На экран домой</button>
   <button id="imp" title="Загрузить плейлист .m3u">+ M3U</button>
   <input id="file" type="file" accept=".m3u,.m3u8,text/plain" hidden>
 </header>
 <main>
   <section id="player" aria-label="Плеер">
     <div class="vwrap">
-      <video id="v" controls playsinline autoplay x-webkit-airplay="allow"></video>
+      <video id="v" controls playsinline autoplay preload="auto" tabindex="0" x-webkit-airplay="allow"></video>
+      <div class="osd" id="osd" aria-live="polite"></div>
       <div class="msg" id="err">Не удалось загрузить поток. Выберите другой канал.</div>
     </div>
     <div class="pbar"><span id="now"></span><button id="fs">Во весь экран</button></div>
@@ -89,6 +114,7 @@ footer{padding:24px 14px;text-align:center;color:var(--mute);font-size:.85rem}
 
   <nav class="tabs" id="tabs" aria-label="Категории"></nav>
   <div class="grid" id="grid"></div>
+  <button id="more" hidden>Показать ещё</button>
   <p class="empty" id="none" hidden>Ничего не найдено. Попробуйте другое название.</p>
 
   <div id="recentBox" hidden>
@@ -103,7 +129,7 @@ footer{padding:24px 14px;text-align:center;color:var(--mute);font-size:.85rem}
     <details><summary>Где смотреть новые сериалы?</summary><p>Добавьте в список каналов потоки с сериалами — они появятся в категории «Кино».</p></details>
     <details><summary>Где смотреть фильмы на английском?</summary><p>Добавьте каналы на языке оригинала и выберите для них нужную категорию.</p></details>
     <details><summary>Как смотреть на телефоне?</summary><p>Откройте страницу в браузере. Кнопка «Установить» добавит её на главный экран как приложение.</p></details>
-    <details><summary>Как смотреть на телевизоре?</summary><p>Страница открывается в браузере Android TV и Smart TV, карточки крупные и переключаются стрелками пульта.</p></details>
+    <details><summary>Как смотреть на телевизоре?</summary><p>Страница открывается в браузере Android TV и Smart TV, карточки крупные, фокус двигается стрелками пульта, OK запускает канал, кнопки CH+/CH− переключают каналы. Для слабых устройств есть режим «Лайт».</p></details>
   </section>
 </main>
 <footer>Без рекламы, трекеров и аккаунтов. История просмотров хранится только в вашем браузере.</footer>
@@ -209,6 +235,18 @@ const CHANNELS = [
 
 const $ = id => document.getElementById(id);
 const v = $("v"); let hls, cur = null, cat = "Все", query = "";
+const UA = navigator.userAgent;
+const TV = /Android TV|SMART-TV|SmartTV|Tizen|Web0S|BRAVIA|AFT|AndroidTV/i.test(UA)
+  || (/Android/i.test(UA) && !navigator.maxTouchPoints) || /[?&]tv\b/.test(location.search);
+const ls = {
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,x){try{localStorage.setItem(k,x)}catch(e){}}
+};
+/* слабое устройство: мало памяти или Android с ≤4 ядрами; можно переключить кнопкой «Лайт» */
+const weak = (navigator.deviceMemory && navigator.deviceMemory<=2)
+  || (/Android/i.test(UA) && navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4);
+let LITE = ls.get("lite")===null ? !!weak : ls.get("lite")==="1";
+const PAGE = 40; let shown = 1e9;
 const store = {
   get(){try{return JSON.parse(localStorage.getItem("recent")||"[]")}catch(e){return[]}},
   set(a){try{localStorage.setItem("recent",JSON.stringify(a))}catch(e){}}
@@ -218,19 +256,20 @@ function card(ch){
   const b = document.createElement("button");
   b.className = "card" + (cur===ch.url?" cur":"");
   const l = document.createElement("div"); l.className = "logo-sq";
-  if(ch.logo){const i=new Image();i.loading="lazy";i.alt="";i.src=ch.logo;i.onerror=()=>{i.remove();l.textContent=ch.name[0]};l.append(i)}
+  if(ch.logo && !LITE){const i=new Image();i.loading="lazy";i.alt="";i.src=ch.logo;i.onerror=()=>{i.remove();l.textContent=ch.name[0]};l.append(i)}
   else l.textContent = ch.name[0];
   const n = document.createElement("div"); n.className="name"; n.textContent = ch.name;
   const c = document.createElement("div"); c.className="cat"; c.textContent = ch.cat;
   const lv = document.createElement("div"); lv.className="live"; lv.textContent="В эфире";
   b.append(l,n,c,lv);
-  b.onclick = () => play(ch);
+  b.onclick = () => {play(ch); if(TV && !document.fullscreenElement) goFS()};
   return b;
 }
 
 function render(){
   const list = CHANNELS.filter(c => (cat==="Все"||c.cat===cat) && c.name.toLowerCase().includes(query));
-  const g = $("grid"); g.replaceChildren(...list.map(card));
+  const g = $("grid"); g.replaceChildren(...list.slice(0,shown).map(card));
+  $("more").hidden = list.length<=shown;
   $("none").textContent = CHANNELS.length ? "Ничего не найдено. Попробуйте другое название." : "Каналов пока нет. Загрузите плейлист кнопкой «+ M3U».";
   $("none").hidden = list.length>0;
   const rec = store.get().map(u => CHANNELS.find(c=>c.url===u)).filter(Boolean);
@@ -243,7 +282,7 @@ function tabs(){
   ["Все",...new Set(CHANNELS.map(x=>x.cat))].forEach(name=>{
     const b = document.createElement("button");
     b.textContent = name; b.setAttribute("aria-pressed", name===cat);
-    b.onclick = () => {cat=name; [...t.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render()};
+    b.onclick = () => {cat=name; shown = LITE?PAGE:1e9; [...t.children].forEach(x=>x.setAttribute("aria-pressed",x===b)); render()};
     t.append(b);
   });
 }
@@ -252,10 +291,13 @@ function play(ch){
   cur = ch.url;
   $("player").classList.add("on");
   $("now").textContent = ch.name;
+  const o=$("osd"); o.textContent=ch.name; o.classList.add("on"); clearTimeout(o.t); o.t=setTimeout(()=>o.classList.remove("on"),2500);
   $("err").classList.remove("on");
   if(hls){hls.destroy();hls=null}
   if(window.Hls && Hls.isSupported() && !v.webkitShowPlaybackTargetPicker){
-    hls = new Hls({lowLatencyMode:true});
+    hls = new Hls(LITE
+      ? {lowLatencyMode:false,enableWorker:false,maxBufferLength:8,maxMaxBufferLength:15,backBufferLength:0,startLevel:0,capLevelToPlayerSize:true}
+      : {lowLatencyMode:true});
     hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)$("err").classList.add("on")});
     hls.loadSource(ch.url); hls.attachMedia(v);
     hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
@@ -274,9 +316,17 @@ function step(d){
   play(list[(i+d+list.length)%list.length]);
 }
 
+$("more").onclick = () => {shown += PAGE; render()};
+function setLite(on,save){
+  LITE = on; document.documentElement.classList.toggle("lite",on);
+  $("lite").setAttribute("aria-pressed",on); shown = on ? PAGE : 1e9;
+  if(save) ls.set("lite",on?"1":"0"); render();
+}
+$("lite").onclick = () => setLite(!LITE,true);
 $("rand").onclick = () => {if(CHANNELS.length) play(CHANNELS[Math.floor(Math.random()*CHANNELS.length)])};
-$("q").oninput = e => {query = e.target.value.trim().toLowerCase(); render()};
-$("fs").onclick = () => {const w=document.querySelector(".vwrap"); (w.requestFullscreen||w.webkitRequestFullscreen||(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())).call(w)};
+$("q").oninput = e => {query = e.target.value.trim().toLowerCase(); shown = LITE?PAGE:1e9; render()};
+function goFS(){const w=document.querySelector(".vwrap"); try{(w.requestFullscreen||w.webkitRequestFullscreen||(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())).call(w)}catch(e){}}
+$("fs").onclick = goFS;
 
 /* импорт плейлиста .m3u: файл читается в браузере и никуда не отправляется */
 function parseM3U(text){
@@ -318,32 +368,66 @@ vw.addEventListener("touchend",e=>{
   const dx = e.changedTouches[0].clientX - sx; sx=null;
   if(Math.abs(dx)>80) step(dx<0?1:-1);
 });
-/* стрелки пульта */
+/* пульт: стрелки двигают фокус по экрану, OK — нажатие, CH+/CH− и PageUp/PageDown — смена канала,
+   в полноэкранном режиме ↑/↓ тоже меняют канал, Назад — выход из полного экрана */
+function focusables(){
+  return [...document.querySelectorAll("button,input,summary,video")]
+    .filter(e=>!e.disabled && !e.hidden && e.offsetParent!==null);
+}
+function nav(k){
+  const a=document.activeElement, all=focusables();
+  if(!a||a===document.body||!all.includes(a)){const f=all.find(e=>e.classList.contains("card"))||all[0]; f&&f.focus(); return}
+  const r=a.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  let best=null, bs=1e9;
+  for(const e of all){
+    if(e===a) continue;
+    const b=e.getBoundingClientRect(), dx=b.left+b.width/2-cx, dy=b.top+b.height/2-cy;
+    const along = k==="ArrowRight"?dx : k==="ArrowLeft"?-dx : k==="ArrowDown"?dy : -dy;
+    if(along<=1) continue;
+    const across = (k==="ArrowRight"||k==="ArrowLeft") ? Math.abs(dy) : Math.abs(dx);
+    const sc = along + across*2.5;
+    if(sc<bs){bs=sc;best=e}
+  }
+  if(best){best.focus({preventScroll:true}); best.scrollIntoView({block:"nearest",inline:"nearest"})}
+}
 addEventListener("keydown",e=>{
-  if(e.target.id==="q") return;
-  if(!cur && (e.key==="ArrowUp"||e.key==="ArrowDown")) return;
-  if(e.key==="ChannelUp"||e.key==="PageUp"||e.key==="ArrowUp"){e.preventDefault();step(1)}
-  if(e.key==="ChannelDown"||e.key==="PageDown"||e.key==="ArrowDown"){e.preventDefault();step(-1)}
+  const k=e.key, a=document.activeElement;
+  if(k==="ChannelUp"||k==="PageUp"){e.preventDefault();step(1);return}
+  if(k==="ChannelDown"||k==="PageDown"){e.preventDefault();step(-1);return}
+  if(k==="Escape"||k==="GoBack"||k==="BrowserBack"||k==="XF86Back"){
+    if(document.fullscreenElement){e.preventDefault();document.exitFullscreen()}
+    return;
+  }
+  const full = !!document.fullscreenElement;
+  if(full || a===v){
+    if(k==="Enter"||k===" "){e.preventDefault(); v.paused?v.play().catch(()=>{}):v.pause(); return}
+  }
+  if(full && cur){
+    if(k==="ArrowUp"){e.preventDefault();step(1)}
+    else if(k==="ArrowDown"){e.preventDefault();step(-1)}
+    return;
+  }
+  if(a&&a.id==="q"){ if(k==="ArrowDown"){e.preventDefault();nav(k)} return }
+  if(k==="ArrowUp"||k==="ArrowDown"||k==="ArrowLeft"||k==="ArrowRight"){e.preventDefault();nav(k)}
 });
 
-/* Установка как приложения (PWA). На iPhone используйте Safari → Поделиться → На экран Домой. */
+/* установка как приложения (PWA) */
 let dp;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("install").hidden=false});
-$("install").onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$("install").hidden=true};
-$("howto").onclick=()=>{
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const android=/android/i.test(navigator.userAgent);
-  alert(ios
-    ? "На iPhone/iPad:\\n1. Откройте сайт в Safari.\\n2. Нажмите «Поделиться» (квадрат со стрелкой вверх).\\n3. Выберите «На экран Домой».\\n4. Нажмите «Добавить»."
-    : android
-    ? "На Android:\\n1. Откройте сайт в Chrome.\\n2. Нажмите меню ⋮.\\n3. Выберите «Установить приложение» или «Добавить на главный экран»."
-    : "На компьютере откройте сайт в Chrome или Edge и нажмите значок установки в адресной строке либо кнопку «Установить».");
-};
-if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
-  addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline:",err)));
-}
-if(/Android TV|SMART-TV|SmartTV|Tizen|Web0S|BRAVIA/i.test(navigator.userAgent)) document.body.classList.add("tv-big");
+$("install").onclick = async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("install").hidden=true}};
+try{
+  const m = {name:"ТВ онлайн",short_name:"ТВ",display:"standalone",background_color:"#000000",theme_color:"#000000",start_url:location.href,
+    icons:[{src:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#000"/><rect x="96" y="150" width="320" height="200" rx="28" fill="none" stroke="#7cc4ff" stroke-width="28"/><path d="M230 210l70 40-70 40z" fill="#7cc4ff"/></svg>'),sizes:"512x512",type:"image/svg+xml"}]};
+  const l = document.createElement("link"); l.rel="manifest";
+  l.href = URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
+  document.head.append(l);
+}catch(e){}
+
+if(TV) document.body.classList.add("tv-big");
+document.documentElement.classList.toggle("lite",LITE);
+$("lite").setAttribute("aria-pressed",LITE); shown = LITE ? PAGE : 1e9;
 tabs(); render();
+if(TV) setTimeout(()=>{const c=document.querySelector(".card"); c&&c.focus()},150);
 </script>
 </body>
 </html>
