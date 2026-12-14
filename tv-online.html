@@ -244,6 +244,7 @@ const ls = {
 };
 /* слабое устройство: мало памяти или Android с ≤4 ядрами; можно переключить кнопкой «Лайт» */
 const weak = (navigator.deviceMemory && navigator.deviceMemory<=2)
+  || (/Android 4\.([0-4])\b/i.test(UA))
   || (/Android/i.test(UA) && navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4);
 let LITE = ls.get("lite")===null ? !!weak : ls.get("lite")==="1";
 const PAGE = 40; let shown = 1e9;
