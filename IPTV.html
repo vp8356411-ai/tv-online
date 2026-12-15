@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0,viewport-fit=cover'><meta name='theme-color' content='#07111f'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='ТВ'><meta name='application-name' content='ТВ'><meta name='format-detection' content='telephone=no'><link rel='apple-touch-icon' href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEIklEQVR42u3by04UQRSH8R7iUo2AOzTxXYxKvAHCwvt9Ieoj+BgqCxV1LQjjRo3PYuI1XtFE3Y8LEmN0pifd6a6q7vl9YT89p745p/7VRefG6V4G9GNLr0cO9GdMCUAOlBgraoBBcmQZPWCsoHhaUQToHCAHKkwr5gp0DpAD0grql8MhGIwVlEkrgM4BcqDCtGKwQOcAOSCtoH45HILBWEGZtKII0DlADlSYVswV6BwgB6QV1C+HQzAYKyiTVgCdA+RAhWnFYIHOAXJAWkH9cjgEg7GCMmlFEaBzgByoMK2YK9A5QA5IK6hfjhQOwW6ubLUS/3N94VfcB+hcm/9JC4r0l+NqJDlu0aII12IoMsaMRhClYmPM4EdOWhFXGkPgxQrdOW6vbrPGTameQzAMTitXjv0I9mFLg8VfjJqoU2Mpt0MEq1USh2CL8z8I8X9Blla3D9p7GCuITBLvVgSmNMulc4AcKDNWEtiQuo2WZrl0DpAD0oq0UqUcafw7JDtSLJexgry0om/oGzoHyJHDnbUdlrxQWkngECzgM2z6cXn2e5PTig1pndxdH9cYyJHnB0WGyNHLsmB/OdvvWA9wd308ZAWaVS6HYNm99fEsyy7NfhNmjZVBikzcW59Qh3/SSgrb74QUuTiTegtxEyway92J5a4WQo5cRRTBTbAhflyY2UhvO2pDmgb3u5P3u5PGCvIUkVZGPa0M9eP80Y3RKZdDsGI8eLKpyNdRKJexUk6RnSOSVvSN8n6ci9FC3ARrBg9b3ULIUYEfbVVk5G6CVc7ZI1/aWi6do2FmBO0cFpgW0kqVnIlqRrByOQQrqsXn0SmXsdIsLUKnlQR+CMk3jtOHEzIj5LsVNEYLaYUWCaUVN8H6cOrwp2TXrGdDSovoOCFlhrQyjJOHGqOFm2AhtfjYtJ+0F2/MSCCtjGjfONFYLdwEY0YCnYMWyEkrI3QT7PjBDy1YMzfBEB9yQFppEW6CIX65jBXkpZUUtt8WIsVy6RwgB0qlFTfBGrcdtSGFsQJpJY9HT6cWpt9bjL9ZeTYVPa1sSeYAyrbjbzN2pVCrzvyBtyl9bQxhYfpdyLSCZkWV9m5I5wOK3z4CV09aYUZeWgk9WI4dePv4+W6LXXigBF+pztz+N1G+Kj8K/ZyifG40OSiSuBlZlnVmo8qxyRpF+jEXT4s/cry2DJBWUDitKAJ0DpAD1Y0Vr0Ohc4AckFYQQA5XsJAjR3t48mJP9Gc4uu9Vm9IKqqRN9bQhBTlQKq0YLJWOlRbVU+cAOSCtSCsV0jm496UVhbGCwmlFEaBzgByoMK2YK9A5QA5IK6hfDjfBYKygTFoBdA6QAxWmFYMFOgfIAWkF9cvhEAzGCsqkFUWAzgFyoMK0Yq5A5wA5IK2gfjkcgsFYQZm0AugcKMhvV30Qag6XAkIAAAAASUVORK5CYII='><link rel='icon' type='image/png' href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEIklEQVR42u3by04UQRSH8R7iUo2AOzTxXYxKvAHCwvt9Ieoj+BgqCxV1LQjjRo3PYuI1XtFE3Y8LEmN0pifd6a6q7vl9YT89p745p/7VRefG6V4G9GNLr0cO9GdMCUAOlBgraoBBcmQZPWCsoHhaUQToHCAHKkwr5gp0DpAD0grql8MhGIwVlEkrgM4BcqDCtGKwQOcAOSCtoH45HILBWEGZtKII0DlADlSYVswV6BwgB6QV1C+HQzAYKyiTVgCdA+RAhWnFYIHOAXJAWkH9cjgEg7GCMmlFEaBzgByoMK2YK9A5QA5IK6hfjhQOwW6ubLUS/3N94VfcB+hcm/9JC4r0l+NqJDlu0aII12IoMsaMRhClYmPM4EdOWhFXGkPgxQrdOW6vbrPGTameQzAMTitXjv0I9mFLg8VfjJqoU2Mpt0MEq1USh2CL8z8I8X9Blla3D9p7GCuITBLvVgSmNMulc4AcKDNWEtiQuo2WZrl0DpAD0oq0UqUcafw7JDtSLJexgry0om/oGzoHyJHDnbUdlrxQWkngECzgM2z6cXn2e5PTig1pndxdH9cYyJHnB0WGyNHLsmB/OdvvWA9wd308ZAWaVS6HYNm99fEsyy7NfhNmjZVBikzcW59Qh3/SSgrb74QUuTiTegtxEyway92J5a4WQo5cRRTBTbAhflyY2UhvO2pDmgb3u5P3u5PGCvIUkVZGPa0M9eP80Y3RKZdDsGI8eLKpyNdRKJexUk6RnSOSVvSN8n6ci9FC3ARrBg9b3ULIUYEfbVVk5G6CVc7ZI1/aWi6do2FmBO0cFpgW0kqVnIlqRrByOQQrqsXn0SmXsdIsLUKnlQR+CMk3jtOHEzIj5LsVNEYLaYUWCaUVN8H6cOrwp2TXrGdDSovoOCFlhrQyjJOHGqOFm2AhtfjYtJ+0F2/MSCCtjGjfONFYLdwEY0YCnYMWyEkrI3QT7PjBDy1YMzfBEB9yQFppEW6CIX65jBXkpZUUtt8WIsVy6RwgB0qlFTfBGrcdtSGFsQJpJY9HT6cWpt9bjL9ZeTYVPa1sSeYAyrbjbzN2pVCrzvyBtyl9bQxhYfpdyLSCZkWV9m5I5wOK3z4CV09aYUZeWgk9WI4dePv4+W6LXXigBF+pztz+N1G+Kj8K/ZyifG40OSiSuBlZlnVmo8qxyRpF+jEXT4s/cry2DJBWUDitKAJ0DpAD1Y0Vr0Ohc4AckFYQQA5XsJAjR3t48mJP9Gc4uu9Vm9IKqqRN9bQhBTlQKq0YLJWOlRbVU+cAOSCtSCsV0jm496UVhbGCwmlFEaBzgByoMK2YK9A5QA5IK6hfDjfBYKygTFoBdA6QAxWmFYMFOgfIAWkF9cvhEAzGCsqkFUWAzgFyoMK0Yq5A5wA5IK2gfjkcgsFYQZm0AugcKMhvV30Qag6XAkIAAAAASUVORK5CYII='><title>ТВ</title><style>:root{--bg:#07111f;--card:rgba(15,27,48,.82);--text:#f4f7ff;--muted:#aab7ce;--primary:#7c5cff;--border:rgba(148,163,184,.2);--success:#35d07f}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,rgba(124,92,255,.38),transparent 30%),radial-gradient(circle at 90% 5%,rgba(0,211,255,.25),transparent 28%),linear-gradient(135deg,#07111f,#101b35 50%,#082f49);padding:24px}.container{width:min(100%,1120px);margin:auto}.hero{background:rgba(8,18,35,.78);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:clamp(24px,5vw,56px);box-shadow:0 25px 90px rgba(0,0,0,.35);backdrop-filter:blur(18px)}.lead{max-width:700px;margin:0;color:var(--muted);font-size:clamp(16px,2.5vw,20px);line-height:1.55}.workspace{display:grid;grid-template-columns:1.6fr .95fr;gap:18px;margin-top:32px}.panel{padding:20px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.12)}.panel h2{margin:0 0 14px;font-size:19px}.video video{width:100%;aspect-ratio:16/9;max-height:70vh;border-radius:12px;background:#000}.channel img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08)}.video{min-height:320px;border-radius:16px;background:linear-gradient(135deg,#101a31,#17104a 55%,#063d58);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;border:1px solid var(--border)}.video strong{display:block;font-size:21px}.video small{display:block;margin-top:8px;color:#c7d2fe}.channel-list{display:grid;gap:8px;margin-top:14px;max-height:420px;overflow:auto}.channel{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.045);color:var(--text);text-align:left;cursor:pointer}.channel:hover,.channel.active{border-color:var(--primary);background:rgba(124,92,255,.18)}.channel small{margin-left:auto;color:var(--muted)}.field{display:flex;gap:8px;margin-top:10px}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:12px;font:inherit;color:var(--text);background:rgba(255,255,255,.07);outline:none}.field select option{color:#111;background:#fff}.field textarea{min-height:96px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{color:#fff;background:linear-gradient(135deg,#8b6cff,#5b3fd1)}.secondary{color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--border)}.status{min-height:22px;margin-top:14px;color:#b9aaff;font-weight:600}.hint{margin:10px 0 0;color:var(--muted);line-height:1.45;font-size:13px}.switch{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}.server-media{background:linear-gradient(135deg,rgba(124,92,255,.17),rgba(0,211,255,.08))}.server-status{margin-top:14px;color:var(--muted);font-size:14px;font-weight:600}.online{color:var(--success)}@media(max-width:760px){body{padding:14px}.workspace{grid-template-columns:1fr}.hero{border-radius:22px;padding:24px}.video{min-height:220px}}html{scroll-padding:24px 0 24px}
+body.rm-open{padding-bottom:calc(330px + env(safe-area-inset-bottom))}
+body.rm-open{scroll-padding-bottom:330px}
+body.rm-closed{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,body.remote-on :is(button,input,select,textarea):focus{outline:3px solid #00d3ff;outline-offset:2px}
+.channel:focus-visible,body.remote-on .channel:focus{background:rgba(0,211,255,.14)}
+.remote{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:0 14px calc(14px + env(safe-area-inset-bottom));pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.remote>*{pointer-events:auto}
+@media(max-width:760px){.remote:not(.closed){align-items:center}}
+.rm-toggle{width:52px;height:52px;padding:0;border-radius:50%;color:#fff;background:linear-gradient(135deg,#8b6cff,#5b3fd1);box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.rm-body{width:252px;padding:14px;border-radius:28px;background:rgba(10,18,36,.93);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.remote.closed .rm-body{display:none}
+.rm-body button{touch-action:none;-webkit-tap-highlight-color:transparent}
+.rm-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rm-row.four{grid-template-columns:repeat(4,1fr);margin-top:6px}
+.rm-pill{padding:0;height:44px;border-radius:14px;color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--border);font-size:14px}
+.rm-pill:active,.rm-arrow:active{background:rgba(124,92,255,.45)}
+.rm-pill.on{background:rgba(255,92,92,.35)}
+.dpad{position:relative;width:188px;height:188px;margin:12px auto;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--border)}
+.rm-arrow{position:absolute;width:60px;height:60px;padding:0;border-radius:50%;color:var(--text);background:transparent;display:flex;align-items:center;justify-content:center}
+.rm-arrow svg{width:26px;height:26px}
+.rm-arrow[data-k=up]{top:6px;left:50%;margin-left:-30px}
+.rm-arrow[data-k=down]{bottom:6px;left:50%;margin-left:-30px}
+.rm-arrow[data-k=down] svg{transform:rotate(180deg)}
+.rm-arrow[data-k=left]{left:6px;top:50%;margin-top:-30px}
+.rm-arrow[data-k=left] svg{transform:rotate(-90deg)}
+.rm-arrow[data-k=right]{right:6px;top:50%;margin-top:-30px}
+.rm-arrow[data-k=right] svg{transform:rotate(90deg)}
+.rm-ok{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;padding:0;border-radius:50%;color:#fff;font-size:20px;background:linear-gradient(135deg,#8b6cff,#5b3fd1);box-shadow:0 6px 18px rgba(91,63,209,.5)}
+.rm-ok:active{filter:brightness(1.25)}
+.video.full{position:fixed;inset:0;z-index:50;min-height:0;border-radius:0;border:0;padding:0;background:#000}
+.video.full video{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;object-fit:contain}
+body.full{overflow:hidden}
+.toast{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:calc(100vw - 32px);padding:10px 16px;border-radius:14px;background:rgba(7,17,31,.82);font-weight:700;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+body.full .hero{backdrop-filter:none;-webkit-backdrop-filter:none}
+</style></head><body><main class='container'><section class='hero'><p class='lead'>IPTV SAT2ip сервер</p><div class='workspace'><section class='panel'><h2>Плеер</h2><div class='video' id='video'><div><strong id='nowPlaying'>Канал не выбран</strong><small id='streamInfo'>Выберите канал из списка для начала просмотра</small></div></div><div class='actions'><button class='primary' id='playButton'>▶ Смотреть</button><button class='secondary' id='fullButton'>Расширить на весь экран</button></div><div class='status' id='status' aria-live='polite'></div><p class='hint'>Пульт или клавиатура: ▲▼ — выбор канала в списке, OK — запустить. В полноэкранном режиме ▲▼ — переключение каналов, OK — пауза, «Назад» — свернуть.</p></section><section class='panel'><h2>Каналы</h2><div class='field'><select id='playlistSelect'><option value='mzab2'>Встроенный: mzab2</option><option value='custom'>Мой M3U</option></select></div><div class='field'><input id='channelSearch' type='search' placeholder='Поиск канала'></div><div class='channel-list' id='channelList'></div><div class='hint' id='channelCount'></div><p class='hint'>Можно загрузить M3U-файл или вставить его содержимое/URL.</p></section><section class='panel'><h2>Редактор плейлистов</h2><div class='field'><input id='playlistName' value='Мои каналы' placeholder='Название плейлиста'></div><div class='field'><textarea id='playlistUrl' placeholder='Вставьте URL M3U или содержимое файла, начинающееся с #EXTM3U'></textarea></div><div class='field'><input id='m3uFile' type='file'></div><div class='actions'><button class='primary' id='saveButton'>💾 Загрузить плейлист</button><button class='secondary' id='importButton'>📥 Открыть M3U-файл</button></div><label class='switch'><input id='multicast' type='checkbox'> Разрешить multicast-потоки</label><p class='hint'>Для URL-ссылок сервер должен разрешать CORS. Локальные M3U-файлы работают без CORS.</p></section></div></section></main>
+<div class='toast' id='toast' aria-live='polite'></div>
+<aside class='remote' id='remote' aria-label='Пульт управления'>
+<button class='rm-toggle' id='rmToggle' type='button' tabindex='-1' aria-label='Показать или скрыть пульт'><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='6' y='2' width='12' height='20' rx='4'/><circle cx='12' cy='9' r='2.5'/><path d='M9 16h6'/></svg></button>
+<div class='rm-body'>
+<div class='dpad'>
+<button class='rm-arrow' type='button' tabindex='-1' data-k='up' data-rep aria-label='Вверх'><svg viewBox='0 0 24 24'><path d='M12 6l8 11H4z' fill='currentColor'/></svg></button>
+<button class='rm-arrow' type='button' tabindex='-1' data-k='left' data-rep aria-label='Влево'><svg viewBox='0 0 24 24'><path d='M12 6l8 11H4z' fill='currentColor'/></svg></button>
+<button class='rm-arrow' type='button' tabindex='-1' data-k='right' data-rep aria-label='Вправо'><svg viewBox='0 0 24 24'><path d='M12 6l8 11H4z' fill='currentColor'/></svg></button>
+<button class='rm-arrow' type='button' tabindex='-1' data-k='down' data-rep aria-label='Вниз'><svg viewBox='0 0 24 24'><path d='M12 6l8 11H4z' fill='currentColor'/></svg></button>
+<button class='rm-ok' type='button' tabindex='-1' data-k='ok'>OK</button>
+</div>
+<div class='rm-row' style='grid-template-columns:1fr'><button class='rm-pill' type='button' tabindex='-1' data-k='back'>Назад</button></div>
+</div>
+</aside>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js'></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var LS='iptv_playlists_v1';
+var playlists={custom:[]};
+var current=[],activeIndex=-1,hls=null,remoteClick=false;
+try{var saved=JSON.parse(localStorage.getItem(LS)||'null');if(saved)playlists=Object.assign(playlists,saved)}catch(e){}
+function persist(){try{localStorage.setItem(LS,JSON.stringify({custom:playlists.custom}))}catch(e){setStatus('Плейлист загружен, но не сохранён (слишком большой).')}}
+function setStatus(t){$('status').textContent=t||''}
+
+// ---------- M3U parser ----------
+function parseAttrs(s){var a={},re=/([\w-]+)="([^"]*)"/g,m;while((m=re.exec(s)))a[m[1].toLowerCase()]=m[2];return a}
+function commaOutsideQuotes(s){var q=false;for(var i=0;i<s.length;i++){var c=s[i];if(c=='"')q=!q;else if(c==','&&!q)return i}return -1}
+function parseM3U(text){
+  var lines=text.replace(/^\uFEFF/,'').split(/\r?\n/),out=[],meta=null,group='';
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i].trim();
+    if(!l)continue;
+    if(l.indexOf('#EXTINF')===0){
+      var body=l.slice(l.indexOf(':')+1),ci=commaOutsideQuotes(body),attrs=parseAttrs(ci>=0?body.slice(0,ci):body);
+      meta={name:(ci>=0?body.slice(ci+1).trim():'')||attrs['tvg-name']||'',logo:attrs['tvg-logo']||'',group:attrs['group-title']||group};
+    }else if(l.indexOf('#EXTGRP:')===0){group=l.slice(8).trim()}
+    else if(l[0]==='#'){continue}
+    else{
+      out.push({name:(meta&&meta.name)||l.split('/').pop()||('Канал '+(out.length+1)),logo:meta?meta.logo:'',group:meta?meta.group:group,url:l});
+      meta=null;
+    }
+  }
+  return out;
+}
+
+// ---------- list ----------
+function isMulticast(u){return /^(udp|rtp|rtsp):\/\//i.test(u)}
+function renderList(){
+  var box=$('channelList'),q=$('channelSearch').value.trim().toLowerCase(),LIMIT=300,shown=0,total=0;
+  box.textContent='';
+  current.forEach(function(ch,idx){
+    if(q&&(ch.name+' '+ch.group).toLowerCase().indexOf(q)<0)return;
+    total++;
+    if(shown>=LIMIT)return;
+    shown++;
+    var b=document.createElement('button');
+    b.type='button';b.className='channel'+(idx===activeIndex?' active':'');
+    if(ch.logo){var im=document.createElement('img');im.src=ch.logo;im.loading='lazy';im.alt='';im.onerror=function(){im.remove()};b.appendChild(im)}
+    var n=document.createElement('span');n.textContent=ch.name;b.appendChild(n);
+    if(ch.group){var g=document.createElement('small');g.textContent=ch.group;b.appendChild(g)}
+    b.onclick=function(){activeIndex=idx;renderList();play(ch)};
+    box.appendChild(b);
+  });
+  $('channelCount').textContent=current.length?('Каналов: '+current.length+(total>shown?(' · показано '+shown+', уточните поиск'):'')):'Плейлист пуст — загрузите M3U-файл или ссылку.';
+}
+function selectPlaylist(key){
+  current=playlists[key]||[];activeIndex=-1;renderList();
+}
+
+// ---------- player ----------
+function stop(){if(hls){hls.destroy();hls=null}var v=document.querySelector('#video video');if(v){v.pause();v.removeAttribute('src');v.load()}}
+function play(ch){
+  if(!ch){ch=current[activeIndex]||current[0];if(!ch){setStatus('Сначала загрузите плейлист и выберите канал.');return false}if(activeIndex<0)activeIndex=0}
+  if(isMulticast(ch.url)&&!$('multicast').checked){setStatus('Это multicast/UDP-поток. Включите «Разрешить multicast-потоки» (браузер сам такие потоки не играет — нужен прокси/сервер).');return false}
+  stop();
+  var host=$('video'),v=host.querySelector('video');
+  if(!v){
+    host.textContent='';
+    v=document.createElement('video');v.autoplay=true;v.playsInline=true;host.appendChild(v);
+    v.onerror=function(){if(!v.currentSrc&&!hls)return;setStatus('Не удалось воспроизвести: '+(v._ch?v._ch.name:''))};
+    v.setAttribute('x-webkit-airplay','allow');v.disableRemotePlayback=false;
+  }
+  v._ch=ch;v.controls=true;
+  var nativeHls=!!v.canPlayType('application/vnd.apple.mpegurl');
+  if(/\.m3u8(\?|$)/i.test(ch.url)&&!nativeHls&&window.Hls&&Hls.isSupported()){
+    hls=new Hls();hls.loadSource(ch.url);hls.attachMedia(v);
+    hls.on(Hls.Events.ERROR,function(_,d){if(d.fatal)setStatus('Ошибка потока: '+ch.name)});
+  }else{v.src=ch.url}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  setStatus('Воспроизведение: '+ch.name);
+  return true;
+}
+
+// ---------- loading ----------
+function applyChannels(list,label){
+  if(!list.length){setStatus('В файле не найдено ни одного канала. Проверьте, что это M3U.');return}
+  var key='custom';
+  playlists[key]=list;persist();
+  $('playlistSelect').value=key;
+  selectPlaylist(key);
+  setStatus('Загружено каналов: '+list.length+(label?' ('+label+')':''));
+}
+function loadText(text,label){applyChannels(parseM3U(text),label)}
+function loadFromInput(){
+  var v=$('playlistUrl').value.trim();
+  if(!v){setStatus('Вставьте ссылку на M3U или содержимое плейлиста, либо откройте файл.');return}
+  if(/^https?:\/\//i.test(v)&&v.indexOf('\n')<0){
+    setStatus('Загрузка плейлиста…');
+    fetch(v).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+      .then(function(t){loadText(t,$('playlistName').value)})
+      .catch(function(e){setStatus('Не удалось загрузить ссылку ('+e.message+'). Возможно, сервер не разрешает CORS — скачайте файл и откройте его кнопкой ниже.')});
+  }else loadText(v,$('playlistName').value);
+}
+function loadFile(f){
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){loadText(String(r.result),f.name)};
+  r.onerror=function(){setStatus('Не удалось прочитать файл.')};
+  r.readAsText(f);
+}
+
+
+$('saveButton').onclick=loadFromInput;
+$('importButton').onclick=function(){$('m3uFile').click()};
+$('m3uFile').onchange=function(){loadFile(this.files[0])};
+$('playlistSelect').onchange=function(){selectPlaylist(this.value)};
+$('channelSearch').oninput=renderList;
+$('playButton').onclick=function(){play()};
+
+// ---------- пульт: клавиатура, ТВ-пульт (D-pad) и экранный пульт ----------
+var remoteEl=$('remote'),lastEl=null,full=false,FULL_TXT='Расширить на весь экран';
+function vid(){return document.querySelector('#video video')}
+function isRemote(el){return !!(el&&el.closest&&el.closest('.remote'))}
+function visible(el){return el.getClientRects().length>0}
+document.addEventListener('focusin',function(e){if(!isRemote(e.target))lastEl=e.target});
+function buzz(){try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+
+function focusables(){
+  return Array.prototype.filter.call(document.querySelectorAll('button,input,select,textarea'),function(el){
+    return !el.disabled&&el.type!=='hidden'&&!isRemote(el)&&visible(el);
+  });
+}
+function curEl(){
+  var a=document.activeElement;
+  if(a&&a!==document.body&&!isRemote(a))return a;
+  return(lastEl&&document.body.contains(lastEl)&&visible(lastEl))?lastEl:null;
+}
+function focusEl(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',inline:'nearest'})}
+function focusDefault(){focusEl(document.querySelector('.channel.active')||document.querySelector('.channel')||$('playButton'))}
+function move(dir){
+  var cur=curEl();if(!cur){focusDefault();return}
+  var cr=cur.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2,best=null,bs=1e9;
+  focusables().forEach(function(el){
+    if(el===cur)return;
+    var r=el.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy,p,s;
+    if(dir==='up'){if(dy>-2)return;p=-dy;s=Math.abs(dx)}
+    else if(dir==='down'){if(dy<2)return;p=dy;s=Math.abs(dx)}
+    else if(dir==='left'){if(dx>-2)return;p=-dx;s=Math.abs(dy)}
+    else{if(dx<2)return;p=dx;s=Math.abs(dy)}
+    var sc=p+s*2.5;
+    if(sc<bs){bs=sc;best=el}
+  });
+  if(best)focusEl(best);
+}
+function activate(el){
+  if(!el){focusDefault();return}
+  var t=el.tagName,isCh=el.classList&&el.classList.contains('channel');
+  if(t==='BUTTON'||(t==='INPUT'&&(el.type==='checkbox'||el.type==='file'))){
+    remoteClick=true;
+    try{el.click()}finally{remoteClick=false}
+    // список перерисовался — возвращаем фокус на играющий канал, чтобы стрелки шли дальше по списку
+    if(isCh){var a=document.querySelector('.channel.active');if(a)focusEl(a)}
+  }
+}
+var toastT=null;
+function toast(t){
+  var el=$('toast');el.textContent=t;el.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show')},2500);
+}
+function step(d){
+  if(!current.length)return;
+  var n=activeIndex<0?0:(activeIndex+d+current.length)%current.length,ch=current[n];
+  activeIndex=n;
+  var ok=play(ch);
+  toast((n+1)+'  '+ch.name+(ok?'':' — '+$('status').textContent));
+}
+function togglePause(){
+  var v=vid();if(!v)return;
+  if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});setStatus('Воспроизведение: '+(v._ch?v._ch.name:''));toast('Воспроизведение')}
+  else{v.pause();setStatus('Пауза');toast('Пауза')}
+}
+
+// единая точка входа для всех команд пульта
+function act(k){
+  document.body.classList.add('remote-on');
+  if(full){
+    if(k==='back')exitFull();else if(k==='ok')togglePause();
+    else if(k==='up')step(-1);else if(k==='down')step(1);
+    return;
+  }
+  if(k==='up'||k==='down'||k==='left'||k==='right')move(k);
+  else if(k==='ok')activate(curEl());
+  else if(k==='back')focusDefault();
+}
+
+var KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',NumpadEnter:'ok',
+  Escape:'back',Backspace:'back',GoBack:'back',BrowserBack:'back'};
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=KEYS[e.key];
+  if(!k)return;
+  var t=e.target,tag=t.tagName;
+  if(!full){
+    var typing=tag==='TEXTAREA'||(tag==='INPUT'&&/^(text|search|number|url|email|tel|password)$/.test(t.type));
+    if(typing){
+      if(k==='up'||k==='down'){
+        if(tag==='TEXTAREA'){
+          var atStart=t.selectionStart===0&&t.selectionEnd===0,atEnd=t.selectionStart===t.value.length;
+          if(!((k==='up'&&atStart)||(k==='down'&&atEnd)))return;
+        }
+      }else if(e.key!=='Escape')return;
+    }
+    if(tag==='SELECT'&&k==='ok')return;
+  }
+  e.preventDefault();
+  act(k);
+});
+
+// экранный пульт (iPhone / Android)
+Array.prototype.forEach.call(remoteEl.querySelectorAll('[data-k]'),function(b){
+  var k=b.getAttribute('data-k'),T=null,I=null;
+  function stopRep(){clearTimeout(T);clearInterval(I)}
+  b.addEventListener('mousedown',function(e){e.preventDefault()});
+  b.addEventListener('contextmenu',function(e){e.preventDefault()});
+  if(b.hasAttribute('data-rep')){
+    b.addEventListener('pointerdown',function(e){
+      e.preventDefault();stopRep();buzz();act(k);
+      T=setTimeout(function(){I=setInterval(function(){act(k)},130)},420);
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(n){b.addEventListener(n,stopRep)});
+  }else{
+    b.addEventListener('click',function(){buzz();act(k)});
+  }
+});
+
+// ---------- кнопка «Расширить на весь экран» ----------
+function enterFull(){
+  if(!vid()&&!play())return;
+  full=true;
+  $('video').classList.add('full');document.body.classList.add('full');
+  $('fullButton').textContent='Свернуть экран';
+  var c0=current[activeIndex];if(c0)toast((activeIndex+1)+'  '+c0.name);
+  try{
+    var de=document.documentElement,rq=de.requestFullscreen||de.webkitRequestFullscreen;
+    if(rq){var pr=rq.call(de);if(pr&&pr.catch)pr.catch(function(){})}
+  }catch(e){}
+}
+function exitFull(){
+  if(!full)return;
+  full=false;
+  $('video').classList.remove('full');document.body.classList.remove('full');
+  $('fullButton').textContent=FULL_TXT;
+  $('toast').classList.remove('show');
+  renderList();
+  var ac=document.querySelector('.channel.active');if(ac)focusEl(ac);
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){
+      var ex=document.exitFullscreen||document.webkitExitFullscreen,pr=ex.call(document);
+      if(pr&&pr.catch)pr.catch(function(){});
+    }
+  }catch(e){}
+}
+function onFsChange(){if(full&&!(document.fullscreenElement||document.webkitFullscreenElement))exitFull()}
+document.addEventListener('fullscreenchange',onFsChange);
+document.addEventListener('webkitfullscreenchange',onFsChange);
+$('fullButton').onclick=function(){if(full)exitFull();else enterFull()};
+
+var RM='iptv_remote_open';
+function setRemote(open){
+  remoteEl.classList.toggle('closed',!open);
+  document.body.classList.toggle('rm-open',open);
+  document.body.classList.toggle('rm-closed',!open);
+  try{localStorage.setItem(RM,open?'1':'0')}catch(e){}
+}
+$('rmToggle').addEventListener('mousedown',function(e){e.preventDefault()});
+$('rmToggle').addEventListener('click',function(){buzz();setRemote(remoteEl.classList.contains('closed'))});
+(function(){
+  var s=null;try{s=localStorage.getItem(RM)}catch(e){}
+  var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  setRemote(s===null?coarse:s==='1');
+})();
+
+// ---------- установка как приложение (экран «Домой») ----------
+try{
+  var man={name:'ТВ — IPTV плеер',short_name:'ТВ',display:'standalone',orientation:'any',background_color:'#07111f',theme_color:'#07111f',start_url:location.href.split('#')[0],
+    icons:[{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEIklEQVR42u3by04UQRSH8R7iUo2AOzTxXYxKvAHCwvt9Ieoj+BgqCxV1LQjjRo3PYuI1XtFE3Y8LEmN0pifd6a6q7vl9YT89p745p/7VRefG6V4G9GNLr0cO9GdMCUAOlBgraoBBcmQZPWCsoHhaUQToHCAHKkwr5gp0DpAD0grql8MhGIwVlEkrgM4BcqDCtGKwQOcAOSCtoH45HILBWEGZtKII0DlADlSYVswV6BwgB6QV1C+HQzAYKyiTVgCdA+RAhWnFYIHOAXJAWkH9cjgEg7GCMmlFEaBzgByoMK2YK9A5QA5IK6hfjhQOwW6ubLUS/3N94VfcB+hcm/9JC4r0l+NqJDlu0aII12IoMsaMRhClYmPM4EdOWhFXGkPgxQrdOW6vbrPGTameQzAMTitXjv0I9mFLg8VfjJqoU2Mpt0MEq1USh2CL8z8I8X9Blla3D9p7GCuITBLvVgSmNMulc4AcKDNWEtiQuo2WZrl0DpAD0oq0UqUcafw7JDtSLJexgry0om/oGzoHyJHDnbUdlrxQWkngECzgM2z6cXn2e5PTig1pndxdH9cYyJHnB0WGyNHLsmB/OdvvWA9wd308ZAWaVS6HYNm99fEsyy7NfhNmjZVBikzcW59Qh3/SSgrb74QUuTiTegtxEyway92J5a4WQo5cRRTBTbAhflyY2UhvO2pDmgb3u5P3u5PGCvIUkVZGPa0M9eP80Y3RKZdDsGI8eLKpyNdRKJexUk6RnSOSVvSN8n6ci9FC3ARrBg9b3ULIUYEfbVVk5G6CVc7ZI1/aWi6do2FmBO0cFpgW0kqVnIlqRrByOQQrqsXn0SmXsdIsLUKnlQR+CMk3jtOHEzIj5LsVNEYLaYUWCaUVN8H6cOrwp2TXrGdDSovoOCFlhrQyjJOHGqOFm2AhtfjYtJ+0F2/MSCCtjGjfONFYLdwEY0YCnYMWyEkrI3QT7PjBDy1YMzfBEB9yQFppEW6CIX65jBXkpZUUtt8WIsVy6RwgB0qlFTfBGrcdtSGFsQJpJY9HT6cWpt9bjL9ZeTYVPa1sSeYAyrbjbzN2pVCrzvyBtyl9bQxhYfpdyLSCZkWV9m5I5wOK3z4CV09aYUZeWgk9WI4dePv4+W6LXXigBF+pztz+N1G+Kj8K/ZyifG40OSiSuBlZlnVmo8qxyRpF+jEXT4s/cry2DJBWUDitKAJ0DpAD1Y0Vr0Ohc4AckFYQQA5XsJAjR3t48mJP9Gc4uu9Vm9IKqqRN9bQhBTlQKq0YLJWOlRbVU+cAOSCtSCsV0jm496UVhbGCwmlFEaBzgByoMK2YK9A5QA5IK6hfDjfBYKygTFoBdA6QAxWmFYMFOgfIAWkF9cvhEAzGCsqkFUWAzgFyoMK0Yq5A5wA5IK2gfjkcgsFYQZm0AugcKMhvV30Qag6XAkIAAAAASUVORK5CYII=',sizes:'180x180',type:'image/png',purpose:'any'},{src:'data:image/png;base64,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',sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  var ml=document.createElement('link');ml.rel='manifest';
+  ml.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));
+  document.head.appendChild(ml);
+}catch(e){}
+var DEFAULT_M3U="#EXTM3U ext_archive=\"&utcstart={start_time}&utcend={end_time}\" archive_day=\"3\"\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/1.png\",Первый канал \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_1TVSD/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/rossia1.png\",Россия 1 \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIA1/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://dvb.by/sources/logos/2702s.png\" tvg-id=\"rossia-24\",Россия 24\n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIA24/variant.m3u8?version=3#parser\n#EXTINF:-1 tvg-logo=\"http://images.vfl.ru/ii/1617773484/c1d1fcc8/33978059.jpg\" group-title=\"Спорт\",Матч! ТВ \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_MATCHTV/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/ntv.png\" tvg-name=\"1395.216\",НТВ \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_NTV/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/tv_centr.png\" tvg-id=\"tvcentr\",ТВ Центр \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_TVC/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/5.png\" tvg-id=\"5kanal-ru\",5 канал \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_5TV/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/zvezda.png\" tvg-id=\"zvezda\",Звезда \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_ZVEZDA/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/otr.png\" tvg-id=\"otr\",ОТР \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_OTR/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://images.vfl.ru/ii/1612467996/743ac094/33219283.png\", Суббота! \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_SUPER/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/ren.png\" tvg-id=\"rentv\",РЕН ТВ \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_RENTV/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/tnt.png\" tvg-id=\"tnt\",ТНТ \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_TNT/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/sts.png\" tvg-id=\"sts\",СТС \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_STS/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/sts.png\" tvg-id=\"sts-love\",СТС Love \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_STSLOVE/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/5nitca.png\" tvg-id=\"piatnica\",Пятница! \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_PYATNIZZA/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/tnt.png\" tvg-id=\"tnt4\",ТНТ4 \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_TNT4/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/tv3.png\" tvg-id=\"tv3-ru\",ТВ 3 \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_TV3/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Детские\" tvg-logo=\"http://images.vfl.ru/ii/1646029259/c14fb4fd/38248170.png\" tvg-id=\"2x2\",2х2 \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_2X2/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/domashnii.png\" tvg-id=\"domashny\",Домашний \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNIY/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://fe-mos.svc.iptv.rt.ru/images/broadcastChannel1540215747749.png\",Ю \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_U/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/kultura.png\" tvg-id=\"kultura\",Россия К \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_RUSSIAK/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Детские\" tvg-logo=\"http://bezbe.my1.ru/logo/karusel.png\" tvg-id=\"karusel\",Карусель \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_KARUSEL/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Детские\" tvg-logo=\"http://bezbe.my1.ru/logo/disney.png\" tvg-id=\"disney\",Солнце \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_DISNEY/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/mir.png\" ,Мир \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_MIR/variant.m3u8\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/mir.png\" ,Мир HD\n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",Русский роман\nhttp://dmitry-tv.ddns.net/hls/CH_RUSSKIY_ROMAN.m3u8\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://fe-ct.svc.iptv.rt.ru/images/broadcastChannel1455621667022.png\" tvg-id=\"pervy-yaroslavsky\",Первый Ярославский \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R01_OTT_CT_YARL_NTM/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://fe-ct.svc.iptv.rt.ru/images/broadcastChannel1554195912035.png\" ,Городской телеканал \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://rt-ct-yarl-htlive.cdn.ngenix.net/hls/CH_R02_OTT_CT_YARL_GTREG/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://dvb.by/sources/logos/1041s.png\" tvg-id=\"che\",Че! \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_PERETZ/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Общие\" tvg-logo=\"http://bezbe.my1.ru/logo/sts.png\" tvg-id=\"sts-mir\",Прима\n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://rt-sib-krsk-htlive.cdn.ngenix.net/hls/CH_R11_OTT_SIB_KRSK_STS/variant.m3u8?version=3#parser\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://bezbe.my1.ru/logo/mtv.png\"  tvg-id=\"muztv\",Муз ТВ \n#EXTVLCOPT:http-user-agent=WINK/1.28.2 (AndroidTV/11) HlsWinkPlayer\nhttp://zabava-htlive.cdn.ngenix.net/hls/CH_MUZTV/variant.m3u8?version=3#parser \n#EXTINF:-1 tvg-logo=\"http://images.vfl.ru/ii/1645975240/58576c63/38241751.png\" group-title=\"Позн-ные\" ,ТРО\nhttp://live2.mediacdn.ru/sr1/tro/playlist_1.5M.m3u8\n#EXTINF:-1 group-title=\"Позн-ные\" tvg-logo=\"https://dvb.by/sources/logos/1460s.png\",Эхо ТВ 24\nhttp://stream.novouralsk-news.ru/echotv24/live.m3u8\n#EXTINF:-1 group-title=\"Позн-ные\" tvg-logo=\"https://dvb.by/sources/logos/1531s.png\",Теледом ТВ HD\nhttps://iam-profi.ru/hls-live/livepkgr/_definst_/liveevent/td720.m3u8\n#EXTINF:-1 tvg-logo=\"http://images.vfl.ru/ii/1645975634/cae24d09/38241866.jpg\" group-title=\"CatCast\",Кулинар ТВ\nhttps://api.alpaca.t62a.com/hls/9110/stream0.m3u8\n#EXTINF:-1 group-title=\"Каналы от Dmitry-tv\",D-TV6\nhttp://dmitry-tv.ddns.net:8666/his/CH_D-TV6\n#EXTINF:-1 group-title=\"Каналы от Dmitry-tv\",Dmitry-tv HD\nhttp://dmitry-tv.ddns.net:8000/his/CH_DMITRY-TVHD\n#EXTINF:-1 group-title=\"РЕГИОНАЛЬНЫЕ\",Краснодар (Краснодар)\nhttp://dmitry-tv.ddns.net/hls/region/CH_KRASNODAR_KRDAR.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",Дом кино\nhttp://dmitry-tv.ddns.net/hls/CH_DOMKINO.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",Дом кино ПРЕМИУМ HD\nhttp://dmitry-tv.ddns.net/hls/CH_DOMKINOPREMIUMHD.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",CINEMA\nhttp://dmitry-tv.ddns.net/hls/CH_CINEMA.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",KINO 24\nhttp://dmitry-tv.ddns.net/hls/CH_KINO24.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",КИНО ТВ\nhttp://dmitry-tv.ddns.net/hls/CH_KINOTV.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",AMEDIA I\nhttp://dmitry-tv.ddns.net/hls/CH_AMEDIAI.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",AMEDIA PREMIUM HD\nhttp://dmitry-tv.ddns.net/hls/CH_AMEDIAPREMIUMHD.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",ЕВРОКИНО\nhttp://dmitry-tv.ddns.net/hls/CH_EVROKINO.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",КИНОПОКАЗ\nhttp://dmitry-tv.ddns.net/hls/CH_KINOPOKAZ.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",HollywooD\nhttp://dmitry-tv.ddns.net/hls/CH_HOLLYWOOD.m3u8\n#EXTINF:-1 group-title=\"КИНО И СЕРИАЛЫ\",ВРЕМЯ\nhttp://dmitry-tv.ddns.net/hls/CH_VREMYA.m3u8\n#EXTINF:-1 group-title=\"Кино и сериалы 📽\" tvg-logo=\"https://i.ibb.co/DbxYtwN/image-59.png\",312 Кино\nhttp://176.126.166.43:1935/live/312kino/playlist.m3u8\n#EXTINF:-1 group-title=\"Кино и сериалы 📽\" tvg-logo=\"https://i.ibb.co/tM8TrxW/image-60.png\",312 Сериал\nhttp://176.126.166.43:1935/live/312musik/chunklist_w1516016500.m3u8\n#EXTINF:-1 group-title=\"Каналы с VPN\",Смотрим Кино и сериалы\nhttps://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/tracks-v5a1/mono.m3u8\n#EXTINF:-1 group-title=\"KINO+\",Кино 1 International\nhttp://kino-1.catcast.tv/content/38617/index.m3u8\n#EXTINF:-1 group-title=\"KINO+\",Беларусь 3 HD\nhttps://edge50.dc.beltelecom.by/ngtrk/smil:belarus3.smil/chunklist_b5160000_sleng.m3u8\n#EXTINF:-1 group-title=\"ПОЗНАВАТЕЛЬНЫЕ\",Рыбалка\nhttp://iptv.prosto.tv:7000/ch344/video.m3u8\n#EXTINF:-1 group-title=\"ПОЗНАВАТЕЛЬНЫЕ\",ЗАГОРОДНЯЯ ЖИЗНЬ\nhttp://185.57.68.33/40/mpegts\n#EXTINF:-1 group-title=\"TEST (VPN)\",TVMChannel\nhttp://cdn-01.bonus-tv.ru:80/tvm_edge/tracks-v1a1/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\",Крик-ТВ\nhttp://cdn-01.bonus-tv.ru:80/kriktv_edge/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\",Просвещение\nhttp://cdn-01.bonus-tv.ru:80/prosveschenie_edge/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\",Patriot\nhttp://185.46.48.18:80/asvtv/index.m3u8\n#EXTINF:0  tvg-logo=\"https://i.ibb.co/TgWMBky/image-9.png\" group-title=\"Кино и сериалы 📽\" ,Красная линия\nhttp://s55766.cdn.ngenix.net/s55766-media-origin/rline_high/tracks-v1a1/mono.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\",Осетия Иристон\nhttp://185.46.48.18:80/iriston/tracks-v1a1/mono.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"http://epg.it999.ru/img2/5441.png\",ТВОЕ ТВ HD\nhttp://tvoetv.space:8080/tvoetv/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://i.postimg.cc/m2FWVxW3/Background-Eraser-20230805-095630572.png\",ТВОЕ ТВ HD - ЮМОР\nhttp://tvoetv.space:8080/tvoetv_humor/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-id=\"aist\",Аист ТВ\nhttp://tv.streams.baikal-telecom.net/Aist/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://logotype.download/tv/12186.png\",ТРК 555 HD\nhttp://195.26.83.96:7029/play/a001\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"http://yaltanet.ru/wp-content/uploads/2022/03/logo.png\",Ялта ТВ\nhttp://195.26.83.96:7029/play/a006\n#EXTINF:-1 group-title=\"TEST (VPN)\",Вместе-РФ\nhttp://cdn-01.bonus-tv.ru:80/vmesterf/tracks-v1a1/mono.m3u8\n#EXTINF:-1 group-title=\"TEST ⓵\" ,Russian Extreme HD\nhttp://195.26.83.96:7029/play/a008\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://assets.iptv2022.com/static/channel/10539/logo_256_1655389509.png\",4 канал\nhttp://tele2dvrnat01-02.cdnvideo.ru:80/stream/NAT_EKB1/hls/1024x576@2024/playlist.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://assets.iptv2022.com/static/channel/10630/logo_128_1652790001.png\",Новый век (Тамбов)\nhttp://tele2dvrnat01-02.cdnvideo.ru/stream/NAT_Tambov/hls/1280x720@2500/playlist.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://assets.iptv2022.com/static/channel/10459/logo_128_1652790001.png\",Прима\nhttp://tele2dvrnat01-02.cdnvideo.ru:80/stream/NAT_Prima/hls/1920x1080@4504/playlist.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\" tvg-logo=\"https://i.postimg.cc/HsvGnLG9/1.jpg\",Dancehits 80\nhttp://dancehits80.denvs.ru:8080/index.m3u8\n#EXTINF:-1 group-title=\"TEST (VPN)\",MCM HD\nhttp://tv.streams.baikal-telecom.net/MCM/index.m3u8\n#EXTINF:-1 tvg-logo=\"https://dvb.by/sources/logos/1179s.png\"group-title=\"Музыка\",Радио Шансон\nhttps://chanson-video.hostingradio.ru/hls/chansonabr/live_midq/index.m3u8\n#EXTINF:0 tvg-logo=\"https://dvb.by/sources/logos/2620s.png\"group-title=\"Музыка\", ТНТ Music\nhttp://uiptv.do.am/1ufc/603282189/playlist.m3u8\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://hdradio.xperi.com/wp-content/themes/hdradio/android-chrome-256x256.png\",Радио Страна HD\nhttp://live.stranafm.cdnvideo.ru/stranafm/stranafm_hd.sdp/playlist.m3u8\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://dvb.by/sources/logos/1561s.png\",1mus.com\nhttp://rtmp.one.by:1200\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://dvb.by/sources/logos/1561s.png\",1mus.com HD\nhttp://rtmp.one.by:1300\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://dvb.by/sources/logos/1561s.png\",1mus.com\nhttp://rtmp.one.by:2200\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"http://dvb.by/sources/logos/1561s.png\",1mus.com HD\nhttp://rtmp.one.by:2300\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"https://dvb.by/sources/logos/2586s.png\",Ocko Expres\nhttp://ocko-live.ssl.cdn.cra.cz/channels/ocko_expres/playlist/cze/live_hq.m3u8\n#EXTINF:-1 group-title=\"Музыка\" tvg-logo=\"https://dvb.by/sources/logos/3729s.png\",V2Beat HD\nhttps://abr.de1se01.v2beat.live/playlist.m3u8\n#EXTINF:-1 tvg-logo=\"https://dvb.by/sources/logos/1235s.png\"group-title=\"Музыка\",Retro Music\nhttp://stream.mediawork.cz/retrotv/retrotvHQ1/playlist.m3u8\n#EXTINF:-1 group-title=\"МУЗЫКАЛЬНЫЕ\",OneBY\nhttp://dmi3y-tv.ru/hls/CH_1MUZ.m3u8\n#EXTINF:-1 group-title=\"МУЗЫКАЛЬНЫЕ\",OneBY HD\nhttp://rtmp.one.by:1300\n#EXTINF:-1 group-title=\"МУЗЫКАЛЬНЫЕ\",OneBY [RUS]\nhttp://rtmp.one.by:2200\n#EXTINF:-1 group-title=\"МУЗЫКАЛЬНЫЕ\",OneBY HD [RUS]\nhttp://rtmp.one.by:2300";
+playlists.mzab2=parseM3U(DEFAULT_M3U);
+var startKey=(playlists.custom&&playlists.custom.length)?'custom':'mzab2';
+$('playlistSelect').value=startKey;
+selectPlaylist(startKey);
+})();
+</script></body></html>
